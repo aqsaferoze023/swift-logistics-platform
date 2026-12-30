@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-swift: #f36b16;
+  --color-swift-dark: #c9520a;
+  --color-ink: #151515;
+  --color-cream: #f7f1ef;
+  --color-mist: #f1f1f1;
+  --color-muted: #777777;
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 18px 50px -22px rgba(70, 40, 25, 0.24);
+  --shadow-pill: 0 14px 44px -18px rgba(70, 40, 25, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+[id] {
+  scroll-margin-top: 110px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-swift);
+  outline-offset: 2px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-55;
+}
+
+@utility btn-orange {
+  @apply btn bg-swift text-white shadow-lg shadow-swift/25 hover:bg-swift-dark;
+}
+
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-black;
+}
+
+@utility btn-light {
+  @apply btn bg-mist text-ink hover:bg-[#e8e5e4];
+}
+
+@utility card {
+  @apply rounded-3xl bg-white p-6 shadow-soft sm:p-7;
+}
+
+@utility input {
+  @apply w-full rounded-2xl border border-transparent bg-mist px-4 py-3 text-sm text-ink outline-none transition placeholder:text-[#9a9a9a] focus:border-swift focus:bg-white;
+  &[aria-invalid="true"] {
+    @apply border-red-500 bg-red-50;
+  }
+}
+
+@utility eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.32em] text-muted;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(70% 60% at 75% 25%, rgba(255, 214, 184, 0.55), transparent 70%),
+    linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.75) 46%, transparent 56%),
+    linear-gradient(160deg, #f3eeee 0%, #f7f1ef 55%, #efe5e1 100%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise {
+    animation: none;
+  }
+}
